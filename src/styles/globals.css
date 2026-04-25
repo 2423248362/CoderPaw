@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cb-bg: #0a0a0f;
+  --color-cb-surface: #111118;
+  --color-cb-elevated: #1a1a24;
+  --color-cb-accent: #d4a574;
+  --color-cb-accent-dim: rgba(212, 165, 116, 0.15);
+  --color-cb-accent-glow: rgba(212, 165, 116, 0.2);
+  --color-cb-border: rgba(255, 255, 255, 0.08);
+  --color-cb-border-hover: rgba(255, 255, 255, 0.15);
+  --color-cb-text: #ffffff;
+  --color-cb-text-muted: #a0a0b0;
+  --color-cb-text-dim: #6a6a7a;
+  --color-cb-success: #4ade80;
+  --color-cb-warning: #fbbf24;
+  --color-cb-error: #f87171;
+  --color-cb-info: #60a5fa;
+
+  --shadow-glow: 0 0 30px rgba(212, 165, 116, 0.15);
+  --shadow-glow-lg: 0 0 60px rgba(212, 165, 116, 0.2);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-cb-bg);
+  color: var(--color-cb-text);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(212, 165, 116, 0.3);
+  color: var(--color-cb-text);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+input, textarea, select {
+  font-family: inherit;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+a {
+  color: var(--color-cb-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.gradient-bg {
+  background: radial-gradient(ellipse at top, rgba(212, 165, 116, 0.05) 0%, transparent 60%),
+              var(--color-cb-bg);
+}
+
+.glass {
+  background: rgba(17, 17, 24, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--color-cb-border);
+}
+
+.card {
+  background: var(--color-cb-surface);
+  border: 1px solid var(--color-cb-border);
+  border-radius: 12px;
+}
+
+.card:hover {
+  border-color: var(--color-cb-border-hover);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: none;
+  outline: none;
+}
+
+.btn-primary {
+  background: var(--color-cb-accent);
+  color: #0a0a0f;
+}
+
+.btn-primary:hover {
+  background: #e0b585;
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-secondary {
+  background: var(--color-cb-elevated);
+  color: var(--color-cb-text);
+  border: 1px solid var(--color-cb-border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-cb-border-hover);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-cb-text-muted);
+}
+
+.btn-ghost:hover {
+  color: var(--color-cb-text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.input {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--color-cb-elevated);
+  border: 1px solid var(--color-cb-border);
+  border-radius: 8px;
+  color: var(--color-cb-text);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: var(--color-cb-accent);
+}
+
+.input::placeholder {
+  color: var(--color-cb-text-dim);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  background: rgba(212, 165, 116, 0.1);
+  color: var(--color-cb-accent);
+  border: 1px solid rgba(212, 165, 116, 0.2);
+}
+
+.priority-high {
+  color: var(--color-cb-error);
+}
+
+.priority-medium {
+  color: var(--color-cb-warning);
+}
+
+.priority-low {
+  color: var(--color-cb-success);
+}
+
+/* === Pet Animations === */
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.02); }
+}
+
+@keyframes tilt {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg) translateX(-2px); }
+  75% { transform: rotate(8deg) translateX(2px); }
+}
+
+@keyframes sigh {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px) scale(0.98); }
+}
+
+@keyframes jump {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-16px) rotate(-5deg); }
+  60% { transform: translateY(-18px) rotate(5deg); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.03); opacity: 0.85; }
+}
+
+.pet-wrapper {
+  touch-action: none;
+}
